@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu Nome | Currículo</title>
+<meta name="description" content="Currículo de Seu Nome">
+<style>
+  /* Troque as cores aqui */
+  :root {
+    --destaque: #1f5a4c;
+    --texto: #22282b;
+    --suave: #586268;
+    --linha: #d9dedc;
+    --fundo: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--texto);
+    background: var(--fundo);
+  }
+
+  main { max-width: 820px; margin: 0 auto; padding: 56px 24px; }
+
+  a { color: var(--destaque); overflow-wrap: anywhere; }
+
+  header { padding-bottom: 24px; border-bottom: 3px solid var(--destaque); }
+  h1 { font-size: 2.4rem; line-height: 1.15; }
+  .cargo { margin-top: 6px; font-size: 1.15rem; color: var(--destaque); }
+  .contato {
+    display: flex; flex-wrap: wrap; gap: 4px 20px;
+    margin-top: 14px; list-style: none; color: var(--suave);
+  }
+
+  section {
+    display: grid; grid-template-columns: 150px 1fr; gap: 8px 32px;
+    padding: 26px 0; border-bottom: 1px solid var(--linha);
+  }
+  section:last-child { border-bottom: 0; }
+  h2 { font-size: 1.05rem; color: var(--destaque); }
+
+  .item + .item { margin-top: 22px; }
+  .topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  h3 { font-size: 1.05rem; }
+  .data, .local { color: var(--suave); }
+  .item ul { margin: 6px 0 0 20px; }
+  .item li + li { margin-top: 3px; }
+
+  .lista { list-style: none; }
+  .lista li + li { margin-top: 4px; }
+
+  @media (max-width: 620px) {
+    main { padding: 32px 20px; }
+    h1 { font-size: 2rem; }
+    section { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 16mm; }
+    body { font-size: 11pt; line-height: 1.4; }
+    main { max-width: none; padding: 0; }
+    section { grid-template-columns: 110px 1fr; padding: 14px 0; }
+    .item { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Seu Nome</h1>
+    <p class="cargo">Cargo ou área de interesse</p>
+    <ul class="contato">
+      <li>Cidade, UF</li>
+      <li><a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></li>
+      <li><a href="https://www.linkedin.com/in/seu-usuario">LinkedIn</a></li>
+      <li><a href="https://github.com/seu-usuario">GitHub</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Resumo</h2>
+    <p>Duas ou três frases: quem você é, o que sabe fazer e o que procura.</p>
+  </section>
+
+  <section>
+    <h2>Experiência</h2>
+    <div>
+      <!-- Para adicionar outra experiência, copie este bloco "item" inteiro -->
+      <div class="item">
+        <div class="topo">
+          <h3>Cargo</h3>
+          <span class="data">mês/ano a atual</span>
+        </div>
+        <p class="local">Empresa, Cidade</p>
+        <ul>
+          <li>O que você fez e qual foi o resultado, com número se houver.</li>
+          <li>Outra responsabilidade ou entrega importante.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="topo">
+          <h3>Cargo anterior</h3>
+          <span class="data">mês/ano a mês/ano</span>
+        </div>
+        <p class="local">Empresa, Cidade</p>
+        <ul>
+          <li>O que você fez e qual foi o resultado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formação</h2>
+    <div>
+      <div class="item">
+        <div class="topo">
+          <h3>Curso</h3>
+          <span class="data">ano a ano (previsão)</span>
+        </div>
+        <p class="local">Instituição</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projetos</h2>
+    <div>
+      <div class="item">
+        <h3><a href="https://github.com/seu-usuario/projeto">Nome do projeto</a></h3>
+        <p>O que é, qual problema resolve e o que você usou.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Habilidades</h2>
+    <ul class="lista">
+      <li><strong>Ferramentas:</strong> item, item, item</li>
+      <li><strong>Conhecimentos:</strong> item, item, item</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Idiomas</h2>
+    <ul class="lista">
+      <li><strong>Português:</strong> nativo</li>
+      <li><strong>Outro idioma:</strong> nível</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
