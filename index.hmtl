@@ -9,10 +9,12 @@
   /* Troque as cores aqui */
   :root {
     --destaque: #1f5a4c;
+    --destaque-claro: #e6f0ec;
     --texto: #22282b;
-    --suave: #586268;
-    --linha: #d9dedc;
-    --fundo: #ffffff;
+    --suave: #566066;
+    --linha: #d5dedb;
+    --pagina: #edf1ef;
+    --papel: #ffffff;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,56 +24,84 @@
     font-size: 16px;
     line-height: 1.55;
     color: var(--texto);
-    background: var(--fundo);
+    background: var(--pagina);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  main { max-width: 820px; margin: 0 auto; padding: 56px 24px; }
-
-  a { color: var(--destaque); overflow-wrap: anywhere; }
-
-  header { padding-bottom: 24px; border-bottom: 3px solid var(--destaque); }
-  h1 { font-size: 2.4rem; line-height: 1.15; }
-  .cargo { margin-top: 6px; font-size: 1.15rem; color: var(--destaque); }
-  .contato {
-    display: flex; flex-wrap: wrap; gap: 4px 20px;
-    margin-top: 14px; list-style: none; color: var(--suave);
+  .folha {
+    max-width: 960px; margin: 40px auto; overflow: hidden;
+    background: var(--papel); border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(20, 50, 42, .12);
   }
 
-  section {
-    display: grid; grid-template-columns: 150px 1fr; gap: 8px 32px;
-    padding: 26px 0; border-bottom: 1px solid var(--linha);
-  }
-  section:last-child { border-bottom: 0; }
-  h2 { font-size: 1.05rem; color: var(--destaque); }
+  a { color: var(--destaque); overflow-wrap: anywhere; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-  .item + .item { margin-top: 22px; }
+  /* Topo */
+  header { padding: 44px 48px 36px; background: var(--destaque); color: #fff; }
+  h1 { font-size: 2.7rem; line-height: 1.1; }
+  .cargo { margin-top: 8px; font-size: 1.2rem; }
+  .contato { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 20px; list-style: none; }
+  .contato a { color: #fff; }
+
+  /* Colunas */
+  .colunas { display: grid; grid-template-columns: 1fr 280px; }
+  main { padding: 36px 40px 44px 48px; }
+  aside { padding: 36px 32px 44px; background: var(--destaque-claro); }
+  section + section { margin-top: 34px; }
+  h2 { margin-bottom: 14px; font-size: 1.3rem; line-height: 1.2; color: var(--destaque); }
+
+  /* Experiência e formação */
+  .item + .item { margin-top: 24px; }
+  .linha-tempo .item { position: relative; padding-left: 24px; }
+  .linha-tempo .item::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 11px; height: 11px; border-radius: 50%; background: var(--destaque);
+  }
+  .linha-tempo .item:not(:last-child)::after {
+    content: ""; position: absolute; left: 5px; top: 24px; bottom: -25px;
+    width: 1px; background: var(--linha);
+  }
   .topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
-  h3 { font-size: 1.05rem; }
+  h3 { font-size: 1.08rem; }
   .data, .local { color: var(--suave); }
-  .item ul { margin: 6px 0 0 20px; }
-  .item li + li { margin-top: 3px; }
+  .item ul { margin: 6px 0 0 18px; }
+  .item li + li { margin-top: 4px; }
 
+  /* Lateral */
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .etiquetas li { padding: 4px 12px; border-radius: 6px; background: var(--papel); }
   .lista { list-style: none; }
-  .lista li + li { margin-top: 4px; }
+  .lista li { display: flex; justify-content: space-between; gap: 12px; }
+  .lista li + li { margin-top: 6px; }
 
-  @media (max-width: 620px) {
-    main { padding: 32px 20px; }
-    h1 { font-size: 2rem; }
-    section { grid-template-columns: 1fr; }
+  /* Celular */
+  @media screen and (max-width: 720px) {
+    .folha { margin: 0; border-radius: 0; box-shadow: none; }
+    header { padding: 32px 22px 28px; }
+    h1 { font-size: 2.1rem; }
+    .colunas { grid-template-columns: 1fr; }
+    main, aside { padding: 28px 22px 32px; }
   }
 
+  /* Impressão e PDF */
   @media print {
-    @page { size: A4; margin: 16mm; }
-    body { font-size: 11pt; line-height: 1.4; }
-    main { max-width: none; padding: 0; }
-    section { grid-template-columns: 110px 1fr; padding: 14px 0; }
+    @page { size: A4; margin: 0; }
+    body { font-size: 11pt; line-height: 1.4; background: var(--papel); }
+    .folha { max-width: none; margin: 0; border-radius: 0; box-shadow: none; }
+    header { padding: 12mm 14mm 9mm; }
+    .colunas { grid-template-columns: 1fr 62mm; min-height: 235mm; }
+    main { padding: 9mm 9mm 9mm 14mm; }
+    aside { padding: 9mm 8mm; }
     .item { break-inside: avoid; }
     h2 { break-after: avoid; }
   }
 </style>
 </head>
 <body>
-<main>
+<div class="folha">
 
   <header>
     <h1>Seu Nome</h1>
@@ -84,6 +114,9 @@
     </ul>
   </header>
 
+  <div class="colunas">
+  <main>
+
   <section>
     <h2>Resumo</h2>
     <p>Duas ou três frases: quem você é, o que sabe fazer e o que procura.</p>
@@ -91,7 +124,7 @@
 
   <section>
     <h2>Experiência</h2>
-    <div>
+    <div class="linha-tempo">
       <!-- Para adicionar outra experiência, copie este bloco "item" inteiro -->
       <div class="item">
         <div class="topo">
@@ -120,7 +153,7 @@
 
   <section>
     <h2>Formação</h2>
-    <div>
+    <div class="linha-tempo">
       <div class="item">
         <div class="topo">
           <h3>Curso</h3>
@@ -141,22 +174,30 @@
     </div>
   </section>
 
+  </main>
+  <aside>
+
   <section>
     <h2>Habilidades</h2>
-    <ul class="lista">
-      <li><strong>Ferramentas:</strong> item, item, item</li>
-      <li><strong>Conhecimentos:</strong> item, item, item</li>
+    <ul class="etiquetas">
+      <li>Ferramenta 1</li>
+      <li>Ferramenta 2</li>
+      <li>Conhecimento 1</li>
+      <li>Conhecimento 2</li>
     </ul>
   </section>
 
   <section>
     <h2>Idiomas</h2>
     <ul class="lista">
-      <li><strong>Português:</strong> nativo</li>
-      <li><strong>Outro idioma:</strong> nível</li>
+      <li><strong>Português</strong> <span>nativo</span></li>
+      <li><strong>Outro idioma</strong> <span>nível</span></li>
     </ul>
   </section>
 
-</main>
+  </aside>
+  </div>
+
+</div>
 </body>
 </html>
